@@ -1,0 +1,181 @@
+﻿@model IEnumerable<SmartBuildHub1.Models.ApplicationViewModel>
+@{
+    ViewBag.Title = "View Contructor Application";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .page-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 25px;
+        margin-top: 15px;
+    }
+
+    .table-container {
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        padding: 20px;
+        margin-bottom: 60px;
+    }
+
+    .custom-table thead {
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    .custom-table th {
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        padding: 15px 10px;
+        border: none;
+    }
+
+    .custom-table td {
+        font-size: 15px;
+        padding: 15px 10px;
+        vertical-align: middle;
+        color: #495057;
+    }
+
+    /* Status Badges Styling */
+    .badge-pending {
+        background-color: #fef9e7;
+        color: #f39c12;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .badge-approved {
+        background-color: #e8f8f5;
+        color: #2ecc71;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .badge-rejected {
+        background-color: #fce4d6;
+        color: #c0392b;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+   
+    .custom-footer {
+        margin-top: auto;
+        padding: 20px 0;
+        font-size: 15px;
+        color: #333;
+        border-top: 1px solid #e0e0e0;
+        background-color: #f8f9fa;
+    }
+
+    .footer-heart {
+        color: #000;
+    }
+
+    .home-link {
+        color: #333;
+        text-decoration: none;
+    }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+</style>
+
+<div class="container-fluid px-4 min-vh-100 d-flex flex-column">
+    <h1 class="page-title">Applications for Smart Home</h1>
+    <div class="table-container">
+        <div class="table-responsive">
+            <table class="table custom-table table-hover">
+                <thead>
+                    <tr>
+                        <th style="width: 5%">S.No</th>
+                        <th style="width: 18%">Contractor Name</th>
+                        <th style="width: 12%">Design</th>
+                        <th style="width: 15%">Estimated Budget</th>
+                        <th style="width: 15%">Estimated Duration</th>
+                        <th style="width: 10%">Status</th>
+                        <th style="width: 15%">Submitted At</th>
+                        <th style="width: 10%">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        int sno = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@sno</td>
+                                <td><b>@item.ContractorName</b></td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.DesignPath))
+                                    {
+                                        <a href="@Url.Content(item.DesignPath)" target="_blank" class="btn btn-sm btn-primary">View Design</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">No Design</span>
+                                    }
+                                </td>
+                                <td>₹ @item.EstimatedBudget</td>
+                                <td>@item.EstimatedDuration</td>
+                                <td>
+                                    <span class="badge-@item.Status.ToLower()">@item.Status</span>
+                                </td>
+                                <td>@item.SubmittedAt</td>
+                                <td style="white-space: nowrap;">
+                                    @if (item.Status.Trim().Equals("Pending", StringComparison.OrdinalIgnoreCase) ||
+                                         item.Status.Trim().Equals("Applied", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        using (Html.BeginForm("AcceptApplication", "HomeWoner", new { id = item.SNo, projectId = Request.QueryString["id"] }, FormMethod.Post, new { style = "display:inline;" }))
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-success me-1">Accept</button>
+                                        }
+
+                                        using (Html.BeginForm("RejectApplication", "HomeWoner", new { id = item.SNo, projectId = Request.QueryString["id"] }, FormMethod.Post, new { style = "display:inline;" }))
+                                        {
+                                            <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                        }
+                                    }
+                                    else if (item.Status.Trim().Equals("Approved", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        <span class="text-dark">Assigned to <b>@item.ContractorName</b></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">@item.Status</span>
+                                    }
+                                </td>
+                            </tr>
+                            sno++;
+                        }
+                    }
+                    else
+                    {
+                        <tr><td colspan="8" class="text-center p-4">No applications found for this project.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="custom-footer mt-auto row w-100 mx-0">
+        <div class="col-6 ps-0">
+            <span class="footer-heart">♥</span> developed by Tavrej Ansari.
+        </div>
+        <div class="col-6 text-end pe-0">
+            <a href="@Url.Action("Index", "Home")" class="home-link">Home</a>
+        </div>
+    </div>
+
+</div>

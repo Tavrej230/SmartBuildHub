@@ -1,0 +1,85 @@
+﻿@{
+    ViewBag.Title = "Edit Profile";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <form method="post" enctype="multipart/form-data">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-4">
+                <label class="form-label fs-4">FullName</label>
+               
+                <input type="text" class="form-control form-control-lg" name="FullName" value="@ViewBag.FullName" />
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <label class="form-label fs-4">Contact Number</label>
+       
+                <input type="text" class="form-control form-control-lg" name="ContactNo" value="@ViewBag.ContactNo" />
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <label class="form-label fs-4">Email</label>
+                <input type="email" class="form-control form-control-lg" name="Email" value="@ViewBag.Email" />
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <label class="form-label fs-5">Change Profile Picture</label>
+                <input type="file" class="form-control form-control-lg" name="ProfilePic" />
+            </div>
+
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-4">Enter Full Address</label>
+                
+                <textarea class="form-control" rows="4" name="Address">@ViewBag.Address</textarea>
+            </div>
+
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-4">Bio</label>
+                <textarea class="form-control" rows="4" name="Bio">@ViewBag.Bio</textarea>
+            </div>
+
+            <div class="col-md-12">
+                <button type="submit" class="btn btn-success btn-lg px-4">
+                    Update
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="d-flex justify-content-between mt-5">
+        <span>♥ developed by Tavrej Ansari</span>
+        <a href="/HomeOwner/HomeOwnerDashboard" class="text-decoration-none">
+            Home
+        </a>
+    </div>
+
+</div>
+
+<style>
+    .form-control {
+        border-radius: 6px;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    .form-label {
+        color: #222;
+        font-weight: 500;
+    }
+</style>
+@if (TempData["msg"] != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert('@Html.Raw(TempData["msg"])');
+        };
+    </script>
+}

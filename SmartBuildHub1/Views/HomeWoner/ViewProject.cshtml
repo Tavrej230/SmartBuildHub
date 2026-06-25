@@ -1,0 +1,148 @@
+﻿@model IEnumerable<SmartBuildHub1.Models.ViewProject>
+@{
+    ViewBag.Title = "View Project";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<style>
+    .table-container {
+        overflow-x: auto;
+        background: white;
+        border-radius: 5px;
+    }
+
+    .project-table {
+        min-width: 1800px;
+    }
+
+        .project-table th, .project-table td {
+            text-align: center;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .project-table th {
+            font-size: 16px;
+            font-weight: 700;
+            background-color: #f8f9fa;
+        }
+
+    .footer-area {
+        margin-top: 100px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 16px;
+    }
+
+    .home-link {
+        text-decoration: none;
+        color: #000;
+    }
+</style>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger fw-bold" role="alert">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="table-responsive" style="margin-top: 20px;">
+    <table class="table table-bordered table-striped align-middle project-table">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Project Name</th>
+                <th>Duration<br />(In days)</th>
+                <th>Budget</th>
+                <th>Location</th>
+                <th>Progress (%)</th>
+                <th>Status</th>
+                <th>Plot Size</th>
+                <th>House Type</th>
+                <th>No. of Floor</th>
+                <th>Basement</th>
+                <th>Parking</th>
+                <th>Bedrooms</th>
+                <th>Bathrooms</th>
+                <th>Kitchen On Each Floor</th>
+                <th>Additional Rooms</th>
+                <th>Outdoor Areas</th>
+                <th>Created Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                int serialNumber = 1;
+                foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@serialNumber</td>
+                        <td>@item.ProjectName</td>
+                        <td>@item.DurationDays</td>
+                        <td>@item.Budget</td>
+                        <td>@item.Location</td>
+                        <td>0</td>
+                        <td><span class="badge bg-secondary">Planned</span></td>
+                        <td>@item.PlotSize</td>
+                        <td>@item.HouseType</td>
+                        <td>@item.NoOfFloor</td>
+                        <td>@item.Basement</td>
+                        <td>@item.Parking</td>
+                        <td>@item.Bedrooms</td>
+                        <td>@item.Bathrooms</td>
+                        <td>@item.KitchenOnEachFloor</td>
+
+                        <!-- Additional Rooms column -->
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.AdditionalRooms))
+                            {
+                                foreach (var room in item.AdditionalRooms.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <span class="badge bg-light text-dark border m-1">@room.Trim()</span>
+                                }
+                            }
+                            else
+                            { <span>-</span>}
+                        </td>
+
+                        <!-- Outdoor Areas column -->
+                        <td>
+                            @if (!string.IsNullOrEmpty(item.OutdoorAreas))
+                            {
+                                foreach (var area in item.OutdoorAreas.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                                {
+                                    <span class="badge bg-info text-dark m-1">@area.Trim()</span>
+                                }
+                            }
+                            else
+                            { <span>-</span>}
+                        </td>
+
+                        <!-- Created Date (अब सही जगह पर है) -->
+                        <td>@(item.CreatedDate != null ? Convert.ToDateTime(item.CreatedDate).ToString("dd-MM-yyyy") : "-")</td>
+
+                        <td>
+                            <a href="@Url.Action("ViewContructorApplication", "HomeWoner", new { id = item.HomeOwnerId })" class="btn btn-primary btn-sm fw-semibold">
+                                View Contructor Application
+                            </a>
+                        </td>
+                    </tr>
+                    serialNumber++;
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="19" class="text-danger fw-bold">No Records Found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="footer-area">
+    <span>&hearts; developed by Tavrej Ansari.</span>
+    <a href="/HomeOwner/HomeOwnerDashboard" class="home-link">Home</a>
+</div>

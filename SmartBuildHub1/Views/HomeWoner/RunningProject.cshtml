@@ -1,0 +1,98 @@
+﻿@using System.Data
+@model DataTable
+
+@{
+    ViewBag.Title = "Running Projects";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="container-fluid mt-4 px-4">
+
+    <h1 class="display-5 fw-bold text-dark mb-1" style="font-family: sans-serif; color: #2d3748;">
+        HomeOwners Running Projects
+    </h1>
+
+
+    <div class="project-container">
+        @if (Model != null && Model.Rows.Count > 0)
+        {
+            <div class="table-responsive bg-white p-3 rounded shadow-sm border mt-4">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>S.No.</th>
+                            <th>Project Name</th>
+                            <th>Project Status</th>
+                            <th>Progress</th>
+                            <th>Contractor Name</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @{ int sno = 1; }
+                        @foreach (DataRow row in Model.Rows)
+                        {
+                            <tr>
+                                <td>@sno</td>
+                                <td class="fw-semibold">@row["ProjectName"]</td>
+                                <td>@row["Status"]</td>
+                                <td>@row["Progress"]%</td>
+                                <td>@row["ContractorName"]</td>
+                                <td>
+                                    <a href="@Url.Action("ViewUpdates", "HomeWoner", new { id = row["ProjectId"] })" class="btn btn-success btn-sm">
+                                        View Updates
+                                    </a>
+                                </td>
+                            </tr>
+                            sno++;
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            
+            <div class="empty-msg-wrapper">
+                <p class="text-dark fs-5">You have no running projects.</p>
+            </div>
+        }
+    </div>
+    <div class="d-flex justify-content-between align-items-center footer-section text-muted">
+        <span>♥ developed by Tavrej Ansari.</span>
+        <a href="/HomeOwner/HomeOwnerDashboard" class="text-decoration-none text-dark fs-5">
+            Home
+        </a>
+    </div>
+
+</div>
+
+<!-- CSS Styles for Layout Spacing and Alignment -->
+<style>
+    .project-container {
+        min-height: 250px; /* Isse footer niche settled rahega */
+    }
+
+    /* Image ke alignment ke mutabik message ko shift karne ke liye */
+    .empty-msg-wrapper {
+        padding-left: 360px;
+        margin-top: 10px;
+    }
+
+        .empty-msg-wrapper p {
+            font-family: sans-serif;
+            color: #2d3748 !important;
+            font-size: 19px !important;
+        }
+
+    /* Footer structure adjustments */
+    .footer-section {
+        margin-top: 180px;
+        font-family: sans-serif;
+        font-size: 16px;
+    }
+
+        .footer-section a:hover {
+            text-decoration: underline !important;
+        }
+</style>

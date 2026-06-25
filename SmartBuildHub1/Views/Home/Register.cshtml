@@ -1,0 +1,200 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* --- Main Registration Wrapper --- */
+    .sb-reg-wrapper {
+        background-color: #0f141c !important; /* Premium Canvas Dark */
+        padding: 80px 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        font-family: 'Segoe UI', Arial, sans-serif !important;
+        min-height: 80vh !important;
+    }
+
+    /* --- Centralized Register Card --- */
+    .sb-reg-card {
+        background-color: #161d2a !important; /* Exact Box Dark Color from image_a42f1b.png */
+        width: 100% !important;
+        max-width: 480px !important;
+        padding: 45px 40px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Form Title --- */
+    .sb-reg-title {
+        color: #ffffff !important;
+        font-size: 36px !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        margin: 0 0 35px 0 !important;
+        letter-spacing: 0.5px !important;
+    }
+
+    /* --- Form Elements --- */
+    .sb-reg-form {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 22px !important;
+    }
+
+    .sb-reg-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+        .sb-reg-group label {
+            color: #f7fafc !important; /* Crisp Off-White Text */
+            font-size: 15px !important;
+            font-weight: 500 !important;
+        }
+
+        /* --- Inputs, Select Dropdown Configuration --- */
+        .sb-reg-group input,
+        .sb-reg-group select {
+            width: 100% !important;
+            background-color: #ffffff !important; /* Pure White fields */
+            color: #1a202c !important;
+            border: none !important;
+            border-radius: 6px !important;
+            padding: 12px 14px !important;
+            font-size: 15px !important;
+            box-sizing: border-box !important;
+            outline: none !important;
+            transition: all 0.2s ease-in-out !important;
+        }
+
+        /* Target specific dropdown arrow adjustments */
+        .sb-reg-group select {
+            cursor: pointer !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>") !important;
+            background-repeat: no-repeat !important;
+            background-position: right 12px center !important;
+            background-size: 16px !important;
+            padding-right: 40px !important;
+        }
+
+            /* Focus highlight ring */
+            .sb-reg-group input:focus,
+            .sb-reg-group select:focus {
+                box-shadow: 0 0 0 3px rgba(209, 164, 78, 0.4) !important;
+            }
+
+    /* --- Gold Premium Sign Up Button --- */
+    .sb-reg-action {
+        width: 100% !important;
+        margin-top: 10px !important;
+    }
+
+    .sb-btn-signup {
+        width: 100% !important;
+        background-color: #d1a44e !important; /* Signature Gold Accent */
+        color: #111111 !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        border: none !important;
+        border-radius: 6px !important;
+        padding: 14px 0 !important;
+        cursor: pointer !important;
+        transition: background-color 0.2s ease !important;
+    }
+
+        .sb-btn-signup:hover {
+            background-color: #bfa33a !important;
+        }
+
+    /* --- Dynamic Alert Boxes --- */
+    .sb-alert {
+        padding: 12px !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        margin-bottom: 15px !important;
+        text-align: center !important;
+    }
+
+    .sb-alert-success {
+        color: #2ecc71 !important;
+        background: rgba(46, 204, 113, 0.12) !important;
+    }
+
+    .sb-alert-danger {
+        color: #e74c3c !important;
+        background: rgba(231, 76, 60, 0.12) !important;
+    }
+</style>
+
+<div class="sb-reg-wrapper">
+    <div class="sb-reg-card">
+
+        <!-- Form Header -->
+        <h1 class="sb-reg-title">Register</h1>
+
+        <!-- Feedback Alert Messages -->
+        @if (ViewBag.Message != null)
+        {
+            <div class="sb-alert sb-alert-success">@ViewBag.Message</div>
+        }
+        @if (ViewBag.Error != null)
+        {
+            <div class="sb-alert sb-alert-danger">@ViewBag.Error</div>
+        }
+
+        <!-- Registration Action Form -->
+        <form action="@Url.Action("Register", "Home")" method="post" class="sb-reg-form">
+
+            <!-- Field 1: Full Name -->
+            <div class="sb-reg-group">
+                <label for="regFullName">Full Name</label>
+                <input type="text" id="regFullName" name="FullName" required placeholder="Enter your full name" />
+            </div>
+
+            <!-- Field 2: Contact No -->
+            <div class="sb-reg-group">
+                <label for="regContact">Contact No</label>
+                <input type="text" id="regContact" name="ContactNo" required placeholder="Enter contact number" />
+            </div>
+
+            <!-- Field 3: Email (Navbar ke piche jo element tha) -->
+            <div class="sb-reg-group">
+                <label for="regEmail">Email</label>
+                <input type="email" id="regEmail" name="Email" required placeholder="Enter your email address" />
+            </div>
+
+            <!-- Field 4: Password -->
+            <div class="sb-reg-group">
+                <label for="regPassword">Password</label>
+                <input type="password" id="regPassword" name="Password" required placeholder="Create password" />
+            </div>
+
+            <!-- Field 5: Select Usertype Dropdown -->
+            <div class="sb-reg-group">
+                <label for="regUserType">Select Usertype</label>
+                <select id="regUserType" name="UserType" required>
+                    <option value="Home Owner">Home Owner</option>
+                    <option value="Contractor">Contractor</option>
+                </select>
+            </div>
+
+            <!-- Action Trigger Button -->
+            <div class="sb-reg-action">
+                <button type="submit" class="sb-btn-signup">Sign Up</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+

@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Add Progress";
+    Layout = "~/Views/Shared/_ContractorDashboard.cshtml";
+}
+<style>
+    body {
+        background-color: #f4f7f6;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+        border: none;
+        border-radius: 12px;
+        background: #ffffff;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #333;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .form-control {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40,167,69,0.3);
+        }
+
+    .btn-success {
+        background-color: #28a745;
+        border: none;
+        padding: 10px 30px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+    .footer-custom {
+        margin-top: 50px;
+        padding: 20px;
+        font-size: 0.9rem;
+        border-top: 1px solid #e9ecef;
+    }
+</style>
+
+    <div class="container mt-5">
+        <div class="card p-4 shadow-sm" style="max-width: 600px; margin: auto;">
+            <h2 class="mb-4">Progress Update for <span class="text-primary">Car Home</span></h2>
+            <form action="@Url.Action("AddProgress", "Contractor")" method="post" enctype="multipart/form-data">
+                <input type="hidden" name="ProjectId" value="@ViewBag.ProjectId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Update Text</label>
+                    <textarea name="UpdateText" class="form-control" rows="4" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload file</label>
+                    <input type="file" name="file" class="form-control">
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Progress Percent</label>
+                    <input type="number" name="ProgressPercent" class="form-control" placeholder="0-100" required>
+                </div>
+
+                <button type="submit" class="btn btn-success px-4">Submit</button>
+            </form>
+        </div>
+
+
+        <!-- Footer -->
+        <div class="d-flex justify-content-between mt-5 text-muted">
+            <div>♥ developed by Tavrej Ansari.</div>
+            <div><a href="#" class="text-dark text-decoration-none">Home</a></div>
+        </div>
+    </div>

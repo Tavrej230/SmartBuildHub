@@ -1,0 +1,212 @@
+﻿
+@{
+    ViewBag.Title = "About Us";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* --- About Section Base Area --- */
+    .sb-about-section {
+        background-color: #0b0c10 !important; /* Premium Jet Black Theme */
+        padding: 90px 0 !important;
+        width: 100% !important;
+        display: block !important;
+        clear: both !important;
+        position: relative !important;
+        font-family: 'Segoe UI', Arial, sans-serif !important;
+    }
+
+    /* --- Header Container --- */
+    .sb-about-header {
+        text-align: center !important;
+        max-width: 800px !important;
+        margin: 0 auto 60px auto !important;
+        padding: 0 20px !important;
+    }
+
+    .sb-about-header .section-eyebrow {
+        color: #d1a44e !important; /* Gold Theme Accent */
+        font-size: 13px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 3px !important;
+        font-weight: 600 !important;
+        margin-bottom: 12px !important;
+        display: block !important;
+    }
+
+    .sb-about-header .section-title {
+        font-family: 'Georgia', 'Times New Roman', serif !important;
+        font-size: 42px !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        line-height: 1.3 !important;
+        margin: 0 !important;
+    }
+
+    /* --- Introduction Split Layout --- */
+    .sb-about-intro-box {
+        max-width: 1200px !important;
+        margin: 0 auto 80px auto !important;
+        padding: 0 20px !important;
+        display: grid !important;
+        grid-template-columns: 1.22fr 1fr !important; /* Split layout */
+        gap: 60px !important;
+        align-items: center !important;
+    }
+
+    .sb-intro-text h2 {
+        font-family: 'Georgia', serif !important;
+        color: #ffffff !important;
+        font-size: 32px !important;
+        margin: 0 0 20px 0 !important;
+        line-height: 1.4 !important;
+    }
+
+    .sb-intro-text p {
+        color: #a0aec0 !important;
+        font-size: 16px !important;
+        line-height: 1.7 !important;
+        margin-bottom: 20px !important;
+    }
+
+    /* Decorative Feature Visual Box (Right Side) */
+    .sb-intro-visual-card {
+        background: linear-gradient(135deg, #1e2230 0%, #161922 100%) !important;
+        border-left: 4px solid #d1a44e !important;
+        border-radius: 12px !important;
+        padding: 40px !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    .sb-visual-quote {
+        font-family: 'Georgia', serif !important;
+        color: #d1a44e !important;
+        font-size: 20px !important;
+        font-style: italic !important;
+        line-height: 1.5 !important;
+        margin: 0 0 15px 0 !important;
+    }
+
+    .sb-visual-author {
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1px !important;
+    }
+
+    /* --- Why Choose Us Pillars Section --- */
+    .sb-pillars-title {
+        text-align: center !important;
+        font-family: 'Georgia', serif !important;
+        color: #ffffff !important;
+        font-size: 28px !important;
+        margin-bottom: 40px !important;
+    }
+
+    .sb-pillars-grid {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important; /* 3 Premium Cards */
+        gap: 30px !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        padding: 0 20px !important;
+        box-sizing: border-box !important;
+    }
+
+    .sb-pillar-card {
+        background: #161922 !important;
+        border: 1px solid rgba(255, 255, 255, 0.03) !important;
+        border-radius: 12px !important;
+        padding: 35px 30px !important;
+        transition: all 0.3s ease !important;
+    }
+
+    .sb-pillar-card:hover {
+        transform: translateY(-5px) !important;
+        border-color: rgba(209, 164, 78, 0.3) !important;
+        background: #1e2230 !important;
+    }
+
+    .sb-pillar-badge {
+        font-size: 24px !important;
+        color: #d1a44e !important;
+        margin-bottom: 15px !important;
+        font-weight: bold !important;
+    }
+
+    .sb-pillar-card h3 {
+        font-family: 'Georgia', serif !important;
+        color: #ffffff !important;
+        font-size: 20px !important;
+        margin: 0 0 12px 0 !important;
+    }
+
+    .sb-pillar-card p {
+        color: #a0aec0 !important;
+        font-size: 14px !important;
+        line-height: 1.6 !important;
+        margin: 0 !important;
+    }
+    
+</style>
+
+<section class="sb-about-section" id="about">
+
+    <!-- Section Top Header -->
+    <div class="sb-about-header">
+        <span class="section-eyebrow">Who We Are</span>
+        <h1 class="section-title">Redefining Construction Management</h1>
+    </div>
+
+    <!-- Main About Description & Core Highlight -->
+    <div class="sb-about-intro-box">
+        <div class="sb-intro-text">
+            <h2>We bridge the gap between imagination and engineering.</h2>
+            <p>
+                SmartBuild Hub is an all-in-one digital workspace tailored specifically for modern infrastructure development. Our platform simplifies the traditional complexities of construction by organizing blueprints, timelines, and communications into a single dashboard.
+            </p>
+            <p>
+                Whether you are an independent architect drafting structures, a field contractor supervising real-time labor, or a client tracking financial milestones—we empower every stakeholder with data transparency and absolute operational control.
+            </p>
+        </div>
+
+        <!-- Premium Visual Callout Box -->
+        <div class="sb-intro-visual-card">
+            <p class="sb-visual-quote">
+                "Our mission is to replace scattered site paperwork and fragmented emails with absolute transparency, shifting the construction experience from chaotic to collaborative."
+            </p>
+            <span class="sb-visual-author">— The SmartBuild Vision</span>
+        </div>
+    </div>
+
+    <!-- Core Pillars / Value Propositions -->
+    <h2 class="sb-pillars-title">The Pillars of SmartBuild Hub</h2>
+    <div class="sb-pillars-grid">
+
+        <!-- Card 1 -->
+        <div class="sb-pillar-card">
+            <div class="sb-pillar-badge">01</div>
+            <h3>Unified Ecosystem</h3>
+            <p>No more jumping between WhatsApp groups and Excel sheets. We keep architects, builders, and suppliers bound in an automated workflow loop.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="sb-pillar-card">
+            <div class="sb-pillar-badge">02</div>
+            <h3>Pre-visualized Layouts</h3>
+            <p>Review 3D layouts, coordinate edits, and handle plan modifications before breaking ground, eliminating expensive re-work mistakes.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="sb-pillar-card">
+            <div class="sb-pillar-badge">03</div>
+            <h3>Budget Intelligence</h3>
+            <p>Track materials and active expenses directly against your predetermined parameters, maintaining a healthy project bottom line without surprises.</p>
+        </div>
+
+    </div>
+</section>
+
+
+

@@ -1,0 +1,83 @@
+﻿@model IEnumerable<SmartBuildHub1.Models.AssignedProjectViewModel>
+
+@{
+    ViewBag.Title = " Assigned Projects";
+    Layout = "~/Views/Shared/_ContractorDashboard.cshtml";
+}
+
+<div class="container mt-5">
+    <h1 class="fw-bold text-dark mb-4">Contractor Assigned Project</h1>
+
+    @if (Model != null && Model.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Project Name</th>
+                    <th>HomeownerName</th>
+                    <th>Status</th>
+                    <th>Progress(%)</th>
+                    <th>Start Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int i = 1; }
+                @foreach (var p in Model)
+                {
+                   <tr>
+                       <td>@i</td>
+                       <td>@p.ProjectName</td>
+                       <td>@p.FullName</td>
+
+                       <td>
+                           @if (p.Status == 0)
+                           {<span class="badge bg-warning text-dark">Under Construction</span> }
+                           else if (p.Status == 1)
+                           { <span class="badge bg-primary text-white">Running</span> }
+                           else if (p.Status == 3)
+                           { <span class="badge bg-info text-white">Planned</span> }
+                           else
+                           { <span>@p.Status</span>}
+                       </td>
+
+                       <td>@p.ProgressPercent %</td>
+
+                       <td>@p.StartDate.ToString("yyyy-MM-dd")</td>
+                       <td><a href="@Url.Action("AddProgress", "Contractor", new { projectId = p.Id })" class="btn btn-success">Add Progress</a></td>
+                   </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="text-center mt-5">
+            <p class="text-muted">No projects assigned to you</p>
+        </div>
+    }
+</div>
+<footer class="footer mt-auto py-3 border-top">
+    <div class="container d-flex justify-content-between">
+        <span>&hearts; developed by TavrejAnsari.</span>
+        <a href="@Url.Action("Index", "Home")">Home</a>
+    </div>
+</footer>
+<style>
+    html, body {
+        height: 100%;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .container {
+        flex: 1; 
+    }
+
+    .footer {
+        background-color: #f8f9fa;
+    }
+</style>

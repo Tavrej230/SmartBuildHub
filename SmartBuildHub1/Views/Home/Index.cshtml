@@ -1,0 +1,601 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<style>
+    .hero {
+        height: 100vh;
+        background: url('/Content/Images/construction.jpg');
+        background-size: cover;
+        background-position: center;
+        position: relative;
+    }
+
+    .overlay {
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,.65);
+        display: flex;
+        align-items: center;
+    }
+
+    .hero-content {
+        margin-left: 8%;
+        max-width: 700px;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+        font-weight: bold;
+        line-height: 1.1;
+    }
+
+        .hero h1 span {
+            color: #d4af37;
+        }
+
+    .hero p {
+        font-size: 20px;
+        color: #ddd;
+        margin-top: 20px;
+    }
+
+    .tag {
+        border: 1px solid #d4af37;
+        color: #d4af37;
+        padding: 8px 15px;
+        letter-spacing: 2px;
+        font-size: 12px;
+    }
+
+    .stats-wrapper-block {
+        width: 100% !important;
+        background-color: #0b0c10 !important;
+        padding: 20px 0 60px 0 !important;
+        display: block !important;
+        clear: both !important;
+    }
+
+    .hero-stats {
+        display: grid !important;
+        grid-template-columns: repeat(3, auto) !important; /* Forces 3 columns side-by-side */
+        justify-content: flex-start !important;
+        gap: 80px !important;
+        max-width: 1200px !important;
+        margin: 0 auto !important;
+        padding: 0 20px !important;
+    }
+
+    .stat {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .stat-num {
+        font-family: 'Georgia', serif !important;
+        color: #d1a44e !important;
+        font-size: 52px !important;
+        font-weight: 700 !important;
+        line-height: 1 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .stat-label {
+        color: #728299 !important;
+        font-size: 12px !important;
+        text-transform: uppercase !important;
+        letter-spacing: 1.5px !important;
+        font-weight: 600 !important;
+    }
+    /* Base container style */
+    .about {
+        background-color: #161922; /* image_b07801.jpg ka dark blue background */
+        padding: 80px 0;
+        color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        width: 100%;
+    }
+
+    /* Yeh wrapper image aur text ko aamne-saamne fit karega */
+    .about-wrapper {
+        display: flex !important; /* Flex rule enforce karne ke liye */
+        flex-direction: row !important; /* Force side-by-side positioning */
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        gap: 50px; /* Image aur text ke beech ka barabar gap */
+    }
+
+    /* Left side layout fix */
+    .about-img {
+        flex: 1 !important;
+        width: 48% !important; /* 48% area image ke liye locked */
+        max-width: 48%;
+    }
+
+        /* Image scaling settings - Isse photo stretch ya kharab nahi hogi */
+        .about-img img {
+            width: 100% !important;
+            height: 480px !important; /* Perfect ratio grid box height */
+            object-fit: cover !important; /* Crop image cleanly instead of stretching */
+            border-radius: 12px; /* Smooth round corners */
+            display: block;
+        }
+
+    /* Right side content layout fix */
+    .about-text {
+        flex: 1 !important;
+        width: 48% !important; /* 48% area text content ke liye locked */
+        max-width: 48%;
+        text-align: left;
+    }
+
+    /* Text styles matching image_b07801.jpg */
+    .section-eyebrow {
+        color: #8a94a6;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 15px;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-size: 40px;
+        line-height: 1.25;
+        margin-bottom: 25px;
+        font-weight: 700;
+        color: #ffffff;
+    }
+
+    .section-desc {
+        color: #a0aec0;
+        font-size: 16px;
+        line-height: 1.6;
+        margin-bottom: 30px;
+    }
+
+    /* Check list standard layout styling */
+    .check-list {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 35px;
+    }
+
+        .check-list li {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+        }
+
+            /* Circle check icon custom CSS design */
+            .check-list li::before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: #d1a44e; /* Gold Checkmark */
+                font-weight: bold;
+                background: rgba(209, 164, 78, 0.15);
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 11px;
+            }
+
+    /* Gold Primary CTA Button CSS */
+    .btn-primary {
+        display: inline-block;
+        background-color: #d1a44e; /* Golden brown button */
+        color: #161922;
+        padding: 14px 30px;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 4px;
+        transition: background-color 0.3s;
+    }
+
+        .btn-primary:hover {
+            background-color: #bfa33a;
+        }
+        /* --- Features Section Base Wrapper --- */
+.features {
+    background-color: #0b0c10 !important; /* Premium Jet Black / Dark theme */
+    padding: 100px 0 !important;
+    width: 100% !important;
+    display: block !important;
+    clear: both !important;
+    position: relative !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* --- Header Styling (Centered) --- */
+.features-header {
+    text-align: center !important;
+    max-width: 800px !important;
+    margin: 0 auto 60px auto !important;
+    padding: 0 20px !important;
+}
+
+.section-eyebrow {
+    color: #d1a44e !important; /* Theme Gold Color */
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 3px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+}
+
+.section-title {
+    font-family: 'Georgia', 'Times New Roman', serif !important; /* Premium Serif Look */
+    font-size: 42px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+}
+
+/* --- Features 3-Column Grid Layout --- */
+.features-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* Locks 3 equal columns side-by-side */
+    gap: 30px !important; /* Cards ke beech ka professional gap */
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* --- Individual Feature Card Style --- */
+.feature-card {
+    background: #1e2230 !important; /* Slightly lighter card background for depth */
+    border: 1px solid rgba(255, 255, 255, 0.03) !important;
+    border-radius: 16px !important; /* Smooth curved card edges */
+    padding: 40px 35px !important;
+    box-sizing: border-box !important;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important; /* Smooth hover effect */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Premium Card Hover Effect */
+.feature-card:hover {
+    transform: translateY(-8px) !important; /* Card halka sa upar uthega */
+    border-color: rgba(209, 164, 78, 0.3) !important; /* Soft Gold Border on hover */
+    box-shadow: 0 20px 40px rgba(209, 164, 78, 0.1) !important; /* Subtle gold glow shadow */
+}
+
+/* --- Card Interior Elements --- */
+.feature-icon {
+    font-size: 40px !important; /* Big highlighted emojis/icons */
+    margin-bottom: 25px !important;
+    display: inline-block !important;
+    line-height: 1 !important;
+}
+
+.feature-card h3 {
+    font-family: 'Georgia', serif !important; /* Premium font for titles */
+    font-size: 24px !important;
+    color: #ffffff !important;
+    margin: 0 0 15px 0 !important;
+    font-weight: 600 !important;
+}
+
+.feature-card p {
+    color: #a0aec0 !important; /* Clean muted grey description text */
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    margin: 0 0 25px 0 !important;
+}
+
+/* --- Sub-features List Styling --- */
+.feature-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important; /* Separator line inside card */
+    padding-top: 20px !important;
+}
+
+.feature-list li {
+    position: relative !important;
+    padding-left: 25px !important;
+    margin-bottom: 12px !important;
+    font-size: 14px !important;
+    color: #e2e8f0 !important;
+    font-weight: 500 !important;
+}
+
+.feature-list li:last-child {
+    margin-bottom: 0 !important; /* Removes extra space from last item */
+}
+
+/* Custom Gold Arrow Bullet Points */
+.feature-list li::before {
+    content: '→' !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: -1px !important;
+    color: #d1a44e !important; /* Gold pointer */
+    font-weight: bold !important;
+    font-size: 14px !important;
+}
+/* --- Process Section Base Area --- */
+.process {
+    background-color: #161922 !important; /* Alternating Dark Theme Contrast */
+    padding: 100px 0 !important;
+    width: 100% !important;
+    display: block !important;
+    clear: both !important;
+    position: relative !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* --- Header Area Styling --- */
+.process-header {
+    text-align: center !important;
+    max-width: 750px !important;
+    margin: 0 auto 70px auto !important;
+    padding: 0 20px !important;
+}
+
+.process-header .section-eyebrow {
+    color: #d1a44e !important; /* Gold Theme Color */
+    font-size: 13px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 3px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+    display: block !important;
+}
+
+.process-header .section-title {
+    font-family: 'Georgia', 'Times New Roman', serif !important; /* Premium Serif Typography */
+    font-size: 42px !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin: 0 0 15px 0 !important;
+}
+
+.process-header p {
+    color: #a0aec0 !important; /* Muted description text */
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+/* --- 4-Column Row Layout System --- */
+.process-steps {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important; /* Strict 4 columns layout for desktop */
+    gap: 30px !important; /* Space between each step card */
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* --- Individual Step Card Style --- */
+.process-step {
+    background: #1e2230 !important; /* Sleek card look */
+    border: 1px solid rgba(255, 255, 255, 0.02) !important;
+    border-radius: 16px !important;
+    padding: 40px 30px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    transition: all 0.4s ease !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Subtle elevation and gold border on hovering a step */
+.process-step:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(209, 164, 78, 0.25) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* --- Step Number Badge (Circular Gold Ring) --- */
+.step-num {
+    width: 55px !important;
+    height: 55px !important;
+    background: rgba(209, 164, 78, 0.1) !important; /* Translucent gold tint */
+    border: 2px solid #d1a44e !important; /* Solid gold circular frame */
+    color: #d1a44e !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Georgia', serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    margin-bottom: 25px !important;
+    transition: all 0.4s ease !important;
+}
+
+/* Smooth animation effect: Fill background on hover */
+.process-step:hover .step-num {
+    background: #d1a44e !important;
+    color: #161922 !important; /* Dark text inside filled gold circle */
+    box-shadow: 0 0 15px rgba(209, 164, 78, 0.4) !important;
+}
+
+/* --- Card Text Content --- */
+.process-step h3 {
+    font-family: 'Georgia', serif !important;
+    font-size: 22px !important;
+    color: #ffffff !important;
+    margin: 0 0 15px 0 !important;
+    font-weight: 600 !important;
+}
+
+.process-step p {
+    color: #a0aec0 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin: 0 !important;
+}
+
+
+</style>
+
+<section class="hero">
+
+    <div class="overlay">
+
+        <div class="hero-content">
+
+            <span class="tag">
+                BUILDING TOMORROW TODAY
+            </span>
+
+            <h1 class="mt-4">
+                Transforming Visions Into
+                <span>Exceptional Structures</span>
+            </h1>
+
+            <p>
+                We deliver innovative construction solutions
+                that exceed expectations and stand the test of time.
+            </p>
+
+            <a href="@Url.Action("Register","Account")"
+               class="btn btn-warning btn-lg mt-3">
+                Get Started
+            </a>
+
+            <a href="#"
+               class="btn btn-outline-warning btn-lg mt-3 ms-3">
+                Our Projects
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="about-section" id="about">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- Left Side: Image Column (50% Width) -->
+            <div class="col-md-6 custom-about-card">
+                <div class="about-img-box">
+                    <img src="~/Content/image/photo.png" alt="Construction Work" class="img-fluid" />
+                </div>
+            </div>
+
+            <!-- Right Side: Text Column (50% Width) -->
+            <div class="col-md-6">
+                <div class="about-text-box">
+                    <p class="section-eyebrow">ABOUT OUR COMPANY</p>
+                    <h2 class="section-title">Building Dreams With Excellence & Reliability</h2>
+                    <p class="section-desc">
+                        With decades of industry experience, our team of professional builders and architects are dedicated to bringing
+                        your vision to life. We handle projects of any scale with meticulous attention to detail and unwavering
+                        commitment to quality.
+                    </p>
+                    <ul class="custom-check-list">
+                        <li>Professional team of experienced builders and designers</li>
+                        <li>High-quality materials sourced from trusted suppliers</li>
+                        <li>On-time project completion and transparent communication</li>
+                    </ul>
+                    <a href="#" class="btn-gold-primary">Learn More About Us</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="features" id="features">
+    <div class="features-header">
+        <p class="section-eyebrow">Platform Features</p>
+        <h2 class="section-title">Powerful Tools for Modern Construction</h2>
+    </div>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Project Dashboard</h3>
+            <p>Centralized hub for tracking progress, milestones, and resource allocation with intuitive visualizations.</p>
+            <ul class="feature-list">
+                <li>Real-time status tracking</li>
+                <li>Task management system</li>
+                <li>Budget monitoring</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>Team Collaboration</h3>
+            <p>Connect all stakeholders in one platform with powerful communication and file-sharing capabilities.</p>
+            <ul class="feature-list">
+                <li>Unified messaging system</li>
+                <li>Document sharing & approvals</li>
+                <li>Role-based permissions</li>
+            </ul>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🏗️</div>
+            <h3>3D Visualization</h3>
+            <p>Experience your construction project in three dimensions before breaking ground.</p>
+            <ul class="feature-list">
+                <li>Interactive models</li>
+                <li>Virtual walkthroughs</li>
+                <li>Design revisions in real-time</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="process" id="process">
+    <div class="process-header">
+        <p class="section-eyebrow">Our Process</p>
+        <h2 class="section-title">How SmartBuild Hub Works</h2>
+        <p>
+            Our innovative platform transforms the construction journey from concept to completion through an intuitive
+            digital workflow that connects all stakeholders.
+        </p>
+    </div>
+    <div class="process-steps">
+        <div class="process-step">
+            <div class="step-num">1</div>
+            <h3>Project Planning</h3>
+            <p>
+                Create your vision with our intuitive tools. Define requirements, set budgets, and establish timelines in a
+                collaborative environment.
+            </p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">2</div>
+            <h3>Team Assembly</h3>
+            <p>
+                Connect with architects, contractors, and suppliers through our verified network to build your ideal
+                construction team.
+            </p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">3</div>
+            <h3>Project Execution</h3>
+            <p>
+                Monitor progress in real-time, approve changes instantly, and maintain clear communication throughout
+                construction.
+            </p>
+        </div>
+        <div class="process-step">
+            <div class="step-num">4</div>
+            <h3>Project Completion</h3>
+            <p>
+                Receive comprehensive documentation, warranty information, and maintenance schedules for your new
+                construction.
+            </p>
+        </div>
+    </div>
+</section>

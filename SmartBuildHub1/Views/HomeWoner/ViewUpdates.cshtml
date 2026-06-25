@@ -1,0 +1,44 @@
+﻿@model System.Data.DataTable
+
+@{
+    ViewBag.Title = "View Updates";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Project Updates</h2>
+        <span class="badge bg-info text-dark fs-6 p-2">
+            Status: @(Model.Rows.Count > 0 ? Model.Rows[0]["ProjectStatus"] : "N/A")
+        </span>
+    </div>
+
+    @if (Model != null && Model.Rows.Count > 0)
+    {
+        foreach (System.Data.DataRow row in Model.Rows)
+        {
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title text-primary">Progress: @row["ProgressPercent"]%</h5>
+                        <small class="text-muted">Updated on: @Convert.ToDateTime(row["UpdateDate"]).ToString("dd MMM yyyy, hh:mm tt")</small>
+                    </div>
+
+                    <p class="card-text mt-2">@row["UpdateText"]</p>
+
+                    @if (row["ProgressImage"] != DBNull.Value && !string.IsNullOrEmpty(row["ProgressImage"].ToString()))
+                    {
+                        <img src="@row["ProgressImage"]"
+                             class="img-fluid rounded mt-2 border"
+                             style="max-width:400px;"
+                             alt="Progress Image" />
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert alert-info">अभी तक कोई अपडेट नहीं मिला है।</div>
+    }
+</div>

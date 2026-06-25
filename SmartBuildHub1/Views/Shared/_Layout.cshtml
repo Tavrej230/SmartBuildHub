@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - SmartBuild Hub</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0f1722;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar-custom {
+            background: rgba(10,15,25,.95);
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .navbar-brand {
+            color: #d4af37 !important;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 15px;
+        }
+
+            .nav-link:hover {
+                color: #d4af37 !important;
+            }
+
+        .btn-gold {
+            background: #d4af37;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            padding: 8px 20px;
+        }
+
+        .footer {
+            background: #08101d;
+            padding: 50px 0;
+        }
+
+            .footer h5 {
+                color: #d4af37;
+            }
+
+            .footer p,
+            .footer a {
+                color: #ccc;
+                text-decoration: none;
+            }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand" href="@Url.Action("Index","Home")">
+                SmartBuild Hub
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="@Url.Action("Index","Home")">
+                            Home
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="About">
+                            About
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Contact">
+                            Contact
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-3">
+                        <a href="@Url.Action("Register","Home")"
+                           class="btn btn-gold">
+                            Register
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-2">
+                        <a href="@Url.Action("Login","Home")"
+                           class="btn btn-outline-light">
+                            Login
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <div style="margin-top:70px;">
+        @RenderBody()
+    </div>
+
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+
+                <!-- Logo & About -->
+                <div class="col-md-4">
+                    <h4 class="footer-logo">SmartBuild Hub</h4>
+                    <p class="footer-text">
+                        An innovative digital platform transforming traditional
+                        home construction methods through seamless collaboration
+                        between homeowners, architects, contractors, and suppliers.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="col-md-2">
+                    <h4>QUICK LINKS</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="@Url.Action("Contact", "Home")">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="col-md-3">
+                    <h4>OUR SERVICES</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Project Management</a></li>
+                        <li><a href="#">Architecture Planning</a></li>
+                        <li><a href="#">Contractor Collaboration</a></li>
+                        <li><a href="#">Supply Chain Solutions</a></li>
+                        <li><a href="#">Sustainability Consulting</a></li>
+                        <li><a href="#">Client Portal Access</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div class="col-md-3">
+                    <h4>CONTACT US</h4>
+
+                    <p>📍 Kursi Road<br />Lucknow-226026</p>
+
+                    <p>
+                        ✉️
+                        <a href="mailto:tavrej@student.iul.ac.in">
+                            tavrej@student.iul.ac.in
+                        </a>
+                    </p>
+
+                    <p>
+                        📞
+                        <a href="tel:+919936033113">
+                            +91 9936033113
+                        </a>
+                    </p>
+
+                    <h4 class="mt-4">FEEL GOOD</h4>
+
+                    <button class="arrow-btn">→</button>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

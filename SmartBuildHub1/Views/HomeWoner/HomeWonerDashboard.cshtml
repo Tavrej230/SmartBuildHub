@@ -1,0 +1,253 @@
+﻿@model SmartBuildHub1.Models.HomeOwnerDshboardModel
+@{
+    ViewBag.Title = "HomeWoner Dashboard";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<style>
+    .dashboard-title {
+        font-size: 24px;
+        font-weight: 600;
+        color: #2b303a;
+        margin-bottom: 25px;
+    }
+
+    .metric-card {
+        background: #ffffff;
+        border-radius: 4px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        padding: 24px 15px;
+        text-align: center;
+        border: 1px solid #f0f2f5;
+        margin-bottom: 20px;
+    }
+
+    .metric-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: #495057;
+        margin-bottom: 12px;
+    }
+
+    .metric-value {
+        font-size: 38px;
+        font-weight: 700;
+    }
+
+    .text-total {
+        color: #2196f3;
+    }
+
+    .text-running {
+        color: #ffb300;
+    }
+
+    .text-completed {
+        color: #2ecc71;
+    }
+
+    .section-divider {
+        border-top: 1px solid #eef2f5;
+        margin: 20px 0 30px 0;
+    }
+
+    .section-heading {
+        font-size: 18px;
+        font-weight: 600;
+        color: #2b303a;
+        margin-bottom: 15px;
+    }
+
+    .custom-table {
+        background: #ffffff;
+        border: 1px solid #eef2f5;
+    }
+
+        .custom-table th {
+            background-color: #f8f9fa;
+            color: #333333;
+            font-weight: 600;
+            padding: 12px 18px;
+            border-bottom: 1px solid #eef2f5;
+            font-size: 14px;
+        }
+
+        .custom-table td {
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #495057;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+    .dashboard-footer {
+        margin-top: auto;
+        padding-top: 40px;
+        padding-bottom: 15px;
+        font-size: 13px;
+        color: #495057;
+    }
+
+    .home-link {
+        color: #495057;
+        text-decoration: none;
+    }
+
+        .home-link:hover {
+            text-decoration: underline;
+        }
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: capitalize;
+    }
+
+    .status-planned {
+        background: #d1ecff;
+        color: #0d6efd;
+    }
+
+    .status-running {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-completed {
+        background: #d4edda;
+        color: #155724;
+    }
+
+    .custom-progress {
+        height: 22px;
+        border-radius: 20px;
+        background: #e9ecef;
+        overflow: hidden;
+        width: 180px;
+    }
+
+    .progress-badge {
+        display: inline-block;
+        min-width: 55px;
+        text-align: center;
+        padding: 6px 12px;
+        border-radius: 20px;
+        background: #e8f5e9;
+        color: #28a745;
+        font-weight: 700;
+        font-size: 13px;
+        border: 1px solid #28a745;
+    }
+</style>
+<div class="d-flex flex-column h-100">
+    <h2 class="dashboard-title">HomeOwner Dashboard</h2>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="metric-card">
+                <div class="metric-title">Total Projects</div>
+                <div class="metric-value text-total">
+                    @Model.TotalProjects
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="metric-card">
+                <div class="metric-title">Running Projects</div>
+                <div class="metric-value text-running">
+                    @Model.RunningProjects
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="metric-card">
+                <div class="metric-title">Completed Projects</div>
+                <div class="metric-value text-completed">
+                    @Model.CompletedProjects
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <h3 class="section-heading">Recent Projects</h3>
+
+    <div class="table-responsive">
+        <table class="table custom-table mb-0">
+            <thead>
+                <tr>
+                    <th style="width: 15%">S.No</th>
+                    <th style="width: 45%">Project Name</th>
+                    <th style="width: 20%">Status</th>
+                    <th style="width: 20%">Progress Percent</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.RecentProjects != null && Model.RecentProjects.Any())
+                {
+                    int sno = 1;
+
+                    foreach (var app in Model.RecentProjects)
+                    {
+                        <tr>
+                            <td>@sno</td>
+
+                            <td>@app.ProjectName</td>
+
+                            <td>
+                                @if (app.Status == "0")
+                                {
+                                    <span class="status-badge status-construction">Under Construction</span>
+                                }
+                                else if (app.Status == "1")
+                                {
+                                    <span class="status-badge status-running">Running</span>
+                                }
+                                else if (app.Status == "2")
+                                {
+                                    <span class="status-badge status-completed">Completed</span>
+                                }
+                                else if (app.Status == "3")
+                                {
+                                    <span class="status-badge status-planned">Planned</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge">@app.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="progress-badge">
+                                    @app.ProgressPercent%
+                                </span>
+                            </td>
+                        </tr>
+
+                        sno++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center">
+                            No Projects Found
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer fixed to bottom layout -->
+    <div class="dashboard-footer row w-100 mx-0 px-0">
+        <div class="col-6 ps-0">
+            ♥ developed by Tavrej Ansari.
+        </div>
+        <div class="col-6 text-end pe-0">
+            <a href="@Url.Action("Index", "Home")" class="home-link">Home</a>
+        </div>
+    </div>
+
+</div>

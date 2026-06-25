@@ -1,0 +1,95 @@
+﻿@{
+    ViewBag.Title = "View Profile";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<style>
+    .profile-card {
+        max-width: 550px;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.1);
+    }
+
+    .profile-header {
+        background: #1e88e5;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 26px;
+        font-weight: bold;
+    }
+
+    .profile-body {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 2px solid #2196f3;
+        object-fit: cover;
+    }
+
+    .profile-name {
+        color: #1976d2;
+        font-size: 24px;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    .profile-info {
+        margin-top: 15px;
+        font-size: 18px;
+        line-height: 35px;
+        text-align: left;
+        padding-left: 40px;
+    }
+
+    .btn-update {
+        margin-top: 20px;
+        padding: 8px 25px;
+        font-size: 16px;
+    }
+</style>
+
+<div class="container mt-3">
+    <div class="profile-card">
+
+        <div class="profile-header">
+            @(Session["UserType"] != null ? Session["UserType"].ToString() : "User") Profile
+        </div>
+
+        <div class="profile-body">
+            @if (ViewBag.ProfilePic != null && !string.IsNullOrEmpty(ViewBag.ProfilePic.ToString()))
+            {
+                <img src="@Url.Content(ViewBag.ProfilePic.ToString())" class="profile-img" alt="Profile Picture" />
+            }
+            else
+            {
+                <img src="@Url.Content("~/Content/user.png")" class="profile-img" alt="Default Profile" />
+            }
+
+            <div class="profile-name">
+                @ViewBag.FullName
+            </div>
+
+            <hr />
+
+            <div class="profile-info">
+                <p><b>Contact No:</b> @ViewBag.ContactNo</p>
+                <p><b>Email:</b> @ViewBag.Email</p>
+                <p><b>Address:</b> @ViewBag.Address</p>
+                <p><b>Bio:</b> @ViewBag.Bio</p>
+            </div>
+            <a href="@Url.Action("EditProfile", "HomeOwner")" class="btn btn-primary btn-update">
+                Update Profile
+            </a>
+
+        </div>
+
+    </div>
+</div>

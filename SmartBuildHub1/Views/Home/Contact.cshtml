@@ -1,0 +1,221 @@
+﻿
+@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* --- Main Section Setup --- */
+.sb-contact-section {
+    background-color: #1c2431 !important; /* Rich Dark Charcoal Theme */
+    padding: 80px 0 !important;
+    width: 100% !important;
+    display: block !important;
+    clear: both !important; /* Strict boundary rule */
+    position: relative !important;
+    z-index: 5 !important;
+    font-family: 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* Centralized Heading Top */
+.sb-contact-header {
+    text-align: center !important;
+    margin-bottom: 40px !important;
+}
+
+.sb-top-title {
+    font-family: 'Segoe UI', sans-serif !important;
+    font-size: 36px !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+}
+
+/* --- Two-Column Layout Grid --- */
+.sb-contact-grid-container {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important; /* Left 50% Form, Right 50% Map */
+    gap: 50px !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    box-sizing: border-box !important;
+    align-items: stretch !important;
+}
+
+/* --- Left Column: Form Settings --- */
+.sb-contact-form-block {
+    width: 100% !important;
+}
+
+.sb-form-heading {
+    font-family: 'Segoe UI', sans-serif !important;
+    color: #ffffff !important;
+    font-size: 38px !important;
+    font-weight: 600 !important;
+    margin: 0 0 30px 0 !important;
+}
+
+.sb-actual-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+}
+
+/* Side by Side Row Layout */
+.sb-form-row {
+    display: flex !important;
+    gap: 20px !important;
+    width: 100% !important;
+}
+
+.sb-input-group {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+}
+
+.sb-input-group.full-width {
+    width: 100% !important;
+}
+
+/* Labels configuration matching image_af17c6.jpg */
+.sb-input-group label {
+    color: #e2e8f0 !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+}
+
+/* Input boxes & Textarea styling */
+.sb-input-group input,
+.sb-input-group textarea {
+    width: 100% !important;
+    background-color: #ffffff !important; /* Pure white inputs */
+    border: none !important;
+    border-radius: 8px !important; /* Smooth curvature */
+    padding: 14px 16px !important;
+    font-size: 15px !important;
+    color: #1a202c !important;
+    box-sizing: border-box !important;
+    outline: none !important;
+    transition: all 0.3s ease !important;
+}
+
+.sb-input-group textarea {
+    resize: none !important; /* Disables manual box resizing */
+}
+
+/* Solid Block Gold Action Button */
+.sb-action-group {
+    width: 100% !important;
+    margin-top: 10px !important;
+}
+
+.sb-btn-send {
+    width: 100% !important;
+    background-color: #d1a44e !important; /* Exact Theme Gold Accent */
+    color: #111111 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    padding: 15px 0 !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: background-color 0.3s ease !important;
+    text-transform: normal !important;
+}
+
+.sb-btn-send:hover {
+    background-color: #bfa33a !important;
+}
+
+/* --- Right Column: Map Embed Wrap --- */
+.sb-contact-map-block {
+    width: 100% !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3) !important;
+    min-height: 450px !important;
+}
+
+.sb-contact-map-block iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 450px !important;
+    border: none !important;
+    display: block !important;
+}
+
+
+</style>
+@if (TempData["SuccessMessage"]!= null)
+            {
+                <script>
+                    alert('TempData["SuccessMessage"]');
+                </script>
+            }
+
+<section class="sb-contact-section" id="contact">
+    <div class="sb-contact-header">
+        <h1 class="sb-top-title">Contact us</h1>
+    </div>
+
+    <div class="sb-contact-grid-container">
+
+        <!-- LEFT SIDE: Contact Form -->
+        <div class="sb-contact-form-block">
+            <h2 class="sb-form-heading">Contact For Any Query</h2>
+
+            <form action="@Url.Action("Contact", "Home")" method="post" class="sb-actual-form">
+
+                <!-- Row 1: Name and Contact Side by Side -->
+                <div class="sb-form-row">
+                    <div class="sb-input-group">
+                        <label for="txtName">Name</label>
+                        <input type="text" id="txtName" name="Name" required placeholder="Enter your name" />
+                    </div>
+                    <div class="sb-input-group">
+                        <label for="txtContact">Contact</label>
+                        <input type="text" id="txtContact" name="Contact" required placeholder="Enter contact number" />
+                    </div>
+                </div>
+
+                <!-- Row 2: Email -->
+                <div class="sb-input-group full-width">
+                    <label for="txtEmail">Email</label>
+                    <input type="email" id="txtEmail" name="Email" required placeholder="Enter your email address" />
+                </div>
+
+                <!-- Row 3: Subject -->
+                <div class="sb-input-group full-width">
+                    <label for="txtSubject">Subject</label>
+                    <input type="text" id="txtSubject" name="Subject" required placeholder="Enter subject" />
+                </div>
+
+                <!-- Row 4: Message Textarea -->
+                <div class="sb-input-group full-width">
+                    <label for="txtMessage">Message</label>
+                    <textarea id="txtMessage" name="Message" rows="5" required placeholder="Type your message here..."></textarea>
+                </div>
+
+                <!-- Row 5: Gold Submit Button -->
+                <div class="sb-action-group">
+                    <button type="submit" class="sb-btn-send">Send</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RIGHT SIDE: Google Maps Block -->
+        <div class="sb-contact-map-block">
+            <!-- Integral University, Lucknow Map Embed Matching image_af17c6.jpg -->
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3556.124578142316!2d80.98801967618037!3d26.96291665801358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399957cd73273fff%3A0x67305d2c0b6f9f3c!2sIntegral%20University!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+    </div>
+</section>
+

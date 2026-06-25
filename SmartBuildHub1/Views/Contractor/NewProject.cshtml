@@ -1,0 +1,180 @@
+﻿@model IEnumerable<SmartBuildHub1.Models.NewProjectModel>
+
+@{
+    ViewBag.Title = "My Project";
+    Layout = "~/Views/Shared/_ContractorDashboard.cshtml";
+}
+
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+    .project-header {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-top: 20px;
+        margin-bottom: 25px;
+    }
+
+    .table-container {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .custom-table th {
+        font-weight: 600;
+        background-color: #ffffff;
+        border-bottom: 2px solid #dee2e6;
+        vertical-align: middle;
+        white-space: nowrap;
+        text-align: center;
+    }
+
+    .custom-table td {
+        vertical-align: middle;
+        white-space: nowrap;
+        padding: 15px 10px;
+        text-align: center;
+    }
+
+    .profile-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .profile-img {
+        width: 45px;
+        height: 45px;
+        border-radius: 4px;
+        object-fit: cover;
+    }
+
+    .footer-custom {
+        margin-top: 40px;
+        padding: 20px 0;
+        border-top: 1px solid #dee2e6;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.95rem;
+    }
+</style>
+
+<div class="container-fluid px-4">
+    <h1 class="project-header">My Project</h1>
+
+    <div class="table-container">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped custom-table">
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Project Name</th>
+                        <th>Duration<br><span class="text-muted font-weight-normal">(In days)</span></th>
+                        <th>Budget</th>
+                        <th>Location</th>
+                        <th>Profile (%)</th>
+                        <th>Status</th>
+                        <th>Plot Size</th>
+                        <th>House Type</th>
+                        <th>No. of Floor</th>
+                        <th>Basement</th>
+                        <th>Parking</th>
+                        <th>Bedrooms</th>
+                        <th>Bathrooms</th>
+                        <th>Kitchen on<br>each floor</th>
+                        <th>Additional<br>Rooms</th>
+                        <th>Out door Areas</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        int serialNo = 1;
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@serialNo</td>
+                                <td>@item.ProjectName</td>
+                                <td>@item.DurationDays</td> <!-- Fixed: DurationInDays to DurationDays -->
+                                <td>@item.Budget.ToString("F2")</td>
+                                <td>@item.Location</td>
+                                <td>
+                                    <div class="profile-cell">
+                                        <img src="@(string.IsNullOrEmpty(item.HomeownerImage) ? "/Images/default.png" : item.HomeownerImage)" class="profile-img" alt="Homeowner" />
+                                        <div>
+                                            <div class="font-weight-bold">@item.HomeownerName</div>
+                                            <small class="text-muted">@item.HomeownerPhone</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-secondary">@item.Status</span></td>
+                                <td>@item.PlotSize</td>
+                                <td>@item.HouseType</td>
+                                <td>@item.NoOfFloor</td> <!-- Fixed: NoOfFloors to NoOfFloor -->
+                                <td>@item.Basement</td>
+                                <td>@item.Parking</td>
+                                <td>@item.Bedrooms</td>
+                                <td>@item.Bathrooms</td>
+                                <td>@item.KitchenOnEachFloor</td>
+
+                                <!-- Additional Rooms list rendering -->
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.AdditionalRooms))
+                                    {
+                                        foreach (var room in item.AdditionalRooms.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                                        {
+                                            <span class="badge badge-light text-dark border m-1">@room.Trim()</span>
+                                        }
+                                    }
+                                    else
+                                    { <span>-</span>}
+                                </td>
+
+                                <!-- Outdoor Areas list rendering -->
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.OutdoorAreas))
+                                    {
+                                        foreach (var area in item.OutdoorAreas.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+                                        {
+                                            <span class="badge badge-info text-dark m-1">@area.Trim()</span>
+                                        }
+                                    }
+                                    else
+                                    { <span>-</span>}
+                                </td>
+
+                                <td>
+                                    <a href="@Url.Action("ApplyProject", "Contractor", new { projectId = item.Id })" class="btn btn-success btn-sm font-weight-bold px-3">
+                                        Apply
+                                    </a>
+                                </td>
+                            </tr>
+                            serialNo++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="18" class="text-danger font-weight-bold text-center">No Records Found</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer-custom text-muted">
+        <div>♥ developed by Saurabh Maurya.</div>
+        <div><a href="@Url.Action("Index", "Home")" class="text-dark text-decoration-none">Home</a></div>
+    </div>
+</div>

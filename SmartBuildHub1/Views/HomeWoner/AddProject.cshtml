@@ -1,0 +1,147 @@
+﻿@{
+    ViewBag.Title = "AddProject";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Add New Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: #f4f4f4;
+            font-family: Arial, sans-serif;
+        }
+
+        .form-container {
+            width: 85%;
+            margin: 20px auto;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .form-control, .form-select {
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-weight: bold;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding: 15px 0;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Add New Project</h2>
+
+        <!-- 🌟 एरर मैसेज देखने के लिए अलर्ट बॉक्स -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form method="post">
+            <label>Project Name:</label>
+            <input type="text" name="ProjectName" class="form-control" required />
+
+            <label>Budget (₹):</label>
+            <input type="number" name="Budget" class="form-control" required />
+
+            <label>Duration (days):</label>
+            <input type="number" name="Duration" class="form-control" required />
+            <small class="text-muted">Estimated number of days</small>
+            <br /><br />
+
+            <label>Location:</label>
+            <input type="text" name="Location" class="form-control" />
+
+            <label>Plot Size (e.g., 30x40):</label>
+            <input type="text" name="PlotSize" class="form-control" />
+
+            <label>Type of House:</label>
+            <select class="form-select" name="HouseType">
+                <option value="">---------</option>
+                <option value="Villa">Villa</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Duplex">Duplex</option>
+            </select>
+
+            <label>Number of Floors:</label>
+            <input type="number" class="form-control" name="Floors" />
+
+            <label>Do you want a basement?</label>
+            <select class="form-select" name="Basement">
+                <option value="">---------</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Parking Required:</label>
+            <select class="form-select" name="Parking">
+                <option value="">---------</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <label>Number of Bedrooms:</label>
+            <select class="form-select" name="Bedrooms">
+                <option value="0">---------</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+
+            <label>Number of Bathrooms:</label>
+            <input type="number" class="form-control" name="Bathrooms" />
+
+            <label>Kitchen on Each Floor?</label>
+            <!-- 🌟 Name ठीक किया C# के लिए -->
+            <select class="form-select" name="KitchenOnEachFloor">
+                <option value="">---------</option>
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+            </select>
+
+            <div class="section-title">Additional Rooms:</div>
+            <!-- 🌟 Checkboxes में name और value ऐड किया -->
+            <input type="checkbox" name="AddRooms" value="Puja Room" /> Puja Room <br />
+            <input type="checkbox" name="AddRooms" value="Study Room" /> Study Room <br />
+            <input type="checkbox" name="AddRooms" value="Guest Room" /> Guest Room <br />
+            <input type="checkbox" name="AddRooms" value="Store Room" /> Store Room <br />
+            <input type="checkbox" name="AddRooms" value="Home Theater" /> Home Theater <br />
+            <input type="checkbox" name="AddRooms" value="Home Gym" /> Home Gym <br />
+
+            <div class="section-title">Outdoor Areas:</div>
+            <!-- 🌟 Checkboxes में name और value ऐड किया -->
+            <input type="checkbox" name="Outdoor" value="Balcony" /> Balcony <br />
+            <input type="checkbox" name="Outdoor" value="Terrace Garden" /> Terrace Garden <br />
+            <input type="checkbox" name="Outdoor" value="Lawn" /> Lawn <br />
+            <input type="checkbox" name="Outdoor" value="Veranda" /> Veranda <br />
+            <input type="checkbox" name="Outdoor" value="Parking Space" /> Parking Space <br />
+            <input type="checkbox" name="Outdoor" value="Swimming Pool" /> Swimming Pool <br /><br />
+
+            <button type="submit" class="btn btn-primary">Add Project</button>
+        </form>
+
+        <footer>
+            <span>Header &copy; developed by Tavrej.</span>
+            <span>Home</span>
+        </footer>
+    </div>
+</body>
+</html>

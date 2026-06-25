@@ -1,0 +1,125 @@
+﻿@using System.Data
+@model DataTable
+
+@{
+    ViewBag.Title = "Completed Projects";
+    Layout = "~/Views/Shared/_Dashboard.cshtml";
+}
+
+<div class="container-fluid mt-4 px-4">
+
+    <!-- Title matching image_e0c2da.png -->
+    <h1 class="display-5 fw-bold text-dark mb-4">
+        HomeOwners Completed Projects
+    </h1>
+
+    <!-- Card Wrapper for Table -->
+    <div class="project-card-wrapper bg-white p-3 rounded shadow-sm border">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col" style="width: 10%;">S.No.</th>
+                    <th scope="col" style="width: 40%;">Project Name</th>
+                    <th scope="col" style="width: 35%;">Contractor Name</th>
+                    <th scope="col" style="width: 15%;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Rows.Count > 0)
+                {
+                    int sno = 1;
+                    foreach (DataRow row in Model.Rows)
+                    {
+                        <tr>
+                            <td class="fw-bold text-secondary">@sno</td>
+                            <td class="text-dark">@row["ProjectName"]</td>
+                            <td class="text-muted">@row["ContractorName"]</td>
+                            <td>
+                                <span class="badge-completed">Completed</span>
+                            </td>
+                        </tr>
+                        sno++;
+                    }
+                }
+                else
+                {
+                    <!-- Jab tak contractor data nahi bhejega, tab tak ye clean message dikhega -->
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted fs-5">
+                            <i class="bi bi-folder-symlink me-2"></i> No completed projects available yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer Row matching image_e0c2da.png exactly -->
+    <div class="d-flex justify-content-between align-items-center mt-5 pt-3 border-top text-muted fs-6">
+        <span>♥ developed by Tavrej Ansari.</span>
+
+        <!-- Outlined Home Button with Icon -->
+        <a href="/HomeOwner/HomeOwnerDashboard" class="btn-home-outline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door-fill me-1" viewBox="0 0 16 16">
+                <path d="M6.5 14.5v-3.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 .5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5z" />
+            </svg>
+            Home
+        </a>
+    </div>
+
+</div>
+
+<!-- Custom CSS to match the UI perfectly -->
+<style>
+    .project-card-wrapper {
+        border-radius: 8px;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+    }
+
+    .table thead th {
+        background-color: #f8f9fa;
+        color: #1a202c;
+        font-weight: 600;
+        font-size: 17px;
+        padding: 16px 20px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    .table tbody td {
+        padding: 18px 20px;
+        font-size: 16px;
+        border-bottom: 1px solid #edf2f7;
+    }
+
+    /* Green Status Badge matching the image */
+    .badge-completed {
+        background-color: #198754;
+        color: white;
+        padding: 6px 16px;
+        font-weight: 600;
+        font-size: 15px;
+        border-radius: 6px;
+        display: inline-block;
+        letter-spacing: 0.3px;
+    }
+
+    /* Rounded Blue Outline Home Button */
+    .btn-home-outline {
+        border: 1px solid #0d6efd;
+        color: #0d6efd;
+        background: transparent;
+        padding: 6px 24px;
+        border-radius: 50px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.2s ease;
+    }
+
+        .btn-home-outline:hover {
+            background-color: #0d6efd;
+            color: white;
+        }
+</style>

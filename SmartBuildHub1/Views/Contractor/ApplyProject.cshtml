@@ -1,0 +1,98 @@
+﻿@{
+    ViewBag.Title = "Apply Project";
+    Layout = "~/Views/Shared/_ContractorDashboard.cshtml";
+}
+
+<div class="container-fluid mt-4">
+
+    <!-- Top Heading Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold text-dark">Project Proposal Form</h2>
+            <p class="text-muted">Enter your estimated budget, timeline, and upload a custom design for this project.</p>
+            <hr />
+        </div>
+    </div>
+
+    <!-- Multi-part form for file upload -->
+    <form method="post" action="@Url.Action("ApplyProject", "Contractor")" enctype="multipart/form-data">
+
+        <!-- Hidden input to pass ProjectId -->
+        <input type="hidden" name="id" value="@ViewBag.ProjectId" />
+        <input type="hidden" name="projectId" value="@ViewBag.ProjectId" />
+
+        <div class="row">
+
+            <!-- Description/Proposal text area -->
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-5">Proposal Description / Remarks</label>
+                <textarea class="form-control" rows="4" name="Description" placeholder="Write details about your plan, material specifications etc..."></textarea>
+            </div>
+
+            <!-- Upload Design File -->
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-5">Upload Design</label>
+                <input type="file" class="form-control form-control-lg" name="DesignFile" required />
+            </div>
+
+            <!-- Estimated Budget -->
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-5">Estimated Budget (₹)</label>
+                <input type="number" class="form-control form-control-lg" name="EstimatedBudget" placeholder="e.g. 550000" required />
+            </div>
+
+            <!-- Estimated Duration -->
+            <div class="col-md-12 mb-4">
+                <label class="form-label fs-5">Estimated Duration</label>
+                <input type="text" class="form-control form-control-lg" name="EstimatedDuration" placeholder="e.g. 45 Days or 3 Months" required />
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-md-12 text-center mt-3">
+                <button type="submit" class="btn btn-success btn-lg px-5 fw-bold shadow-sm">
+                    Submit Proposal
+                </button>
+            </div>
+
+        </div>
+    </form>
+
+    <!-- Footer Links -->
+    <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+        <span class="text-muted">♥ developed by Tavrej Ansari.</span>
+        <a href="@Url.Action("NewProject", "Contractor")" class="text-decoration-none fw-semibold">
+            <i class="bi bi-arrow-left"></i> Back to Projects
+        </a>
+    </div>
+
+</div>
+
+<style>
+    .form-control {
+        border-radius: 6px;
+        border: 1px solid #ced4da;
+    }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+        }
+
+    textarea {
+        resize: none;
+    }
+
+    .form-label {
+        color: #333;
+        font-weight: 500;
+    }
+</style>
+
+@if (TempData["msg"] != null)
+{
+    <script type="text/javascript">
+        window.onload = function () {
+            alert('@Html.Raw(TempData["msg"])');
+        };
+    </script>
+}

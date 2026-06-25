@@ -1,0 +1,147 @@
+﻿
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* --- Main Login Canvas Wrapper --- */
+    .sb-login-wrapper {
+        background-color: #0f141c !important; /* Premium Dark Theme */
+        padding: 100px 0 !important;
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        font-family: 'Segoe UI', Arial, sans-serif !important;
+        min-height: 75vh !important;
+    }
+
+    /* --- Centralized Login Card matching image_a3c902.png --- */
+    .sb-login-card {
+        background-color: #161d2a !important; /* Exact Box Dark Background */
+        width: 100% !important;
+        max-width: 450px !important;
+        padding: 50px 40px !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Title Setup --- */
+    .sb-login-title {
+        color: #ffffff !important;
+        font-size: 38px !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        margin: 0 0 35px 0 !important;
+    }
+
+    /* --- Form Grid --- */
+    .sb-login-form {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+    }
+
+    .sb-login-group {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+        .sb-login-group label {
+            color: #ffffff !important;
+            font-size: 16px !important;
+            font-weight: 500 !important;
+        }
+
+        /* --- Input Box Elements --- */
+        .sb-login-group input {
+            width: 100% !important;
+            background-color: #ffffff !important; /* Pure White Box */
+            color: #1a202c !important;
+            border: none !important;
+            border-radius: 8px !important;
+            padding: 14px 16px !important;
+            font-size: 15px !important;
+            box-sizing: border-box !important;
+            outline: none !important;
+            transition: all 0.2s ease !important;
+        }
+
+            .sb-login-group input:focus {
+                box-shadow: 0 0 0 3px rgba(209, 164, 78, 0.5) !important;
+            }
+
+    /* --- Gold Action Button --- */
+    .sb-login-action {
+        width: 100% !important;
+        margin-top: 10px !important;
+    }
+
+    .sb-btn-login {
+        width: 100% !important;
+        background-color: #d1a44e !important; /* Signature Gold Accent */
+        color: #111111 !important;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        border: none !important;
+        border-radius: 6px !important;
+        padding: 14px 0 !important;
+        cursor: pointer !important;
+        transition: background-color 0.2s ease !important;
+    }
+
+        .sb-btn-login:hover {
+            background-color: #bfa33a !important;
+        }
+
+    /* --- Error Alert Message Container --- */
+    .sb-login-alert {
+        color: #e74c3c !important;
+        background: rgba(231, 76, 60, 0.12) !important;
+        padding: 12px !important;
+        border-radius: 6px !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        margin-bottom: 20px !important;
+        text-align: center !important;
+    }
+</style>
+
+<div class="sb-login-wrapper">
+    <div class="sb-login-card">
+
+        <h1 class="sb-login-title">Login</h1>
+
+        <!-- Backend Error Feedback Display -->
+        @if (ViewBag.Error != null)
+        {
+            <div class="sb-login-alert">@ViewBag.Error</div>
+        }
+
+        <form action="@Url.Action("Login", "Home")" method="post" class="sb-login-form">
+
+            <!-- Email Input Group -->
+            <div class="sb-login-group">
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail" name="Email" required placeholder="Enter email" />
+            </div>
+
+            <!-- Password Input Group -->
+            <div class="sb-login-group">
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" name="Password" required placeholder="Enter password" />
+            </div>
+
+            <!-- Solid Gold Trigger Trigger Button -->
+            <div class="sb-login-action">
+                <button type="submit" class="sb-btn-login">Login</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
